@@ -233,6 +233,70 @@ const initialState = {
   priorityLevel: "",
 };
 
+const Section = ({ title, children }) => (
+  <Card className="rounded-2xl shadow-sm border-slate-200">
+    <CardHeader className="pb-3">
+      <CardTitle className="text-xl">{title}</CardTitle>
+    </CardHeader>
+    <CardContent className="space-y-4">{children}</CardContent>
+  </Card>
+);
+
+const TextField = ({ label, value, onChange, placeholder = "" }) => (
+  <div className="space-y-2">
+    <Label>{label}</Label>
+    <Input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+  </div>
+);
+
+const LongField = ({ label, value, onChange, placeholder = "" }) => (
+  <div className="space-y-2">
+    <Label>{label}</Label>
+    <Textarea
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder={placeholder}
+      className="min-h-[96px]"
+    />
+  </div>
+);
+
+const RadioGroup = ({ label, value, onChange, options }) => (
+  <div className="space-y-2">
+    <Label>{label}</Label>
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      {options.map((option) => (
+        <label key={option} className="flex items-center gap-2 rounded-xl border p-3 cursor-pointer bg-white">
+          <input
+            type="radio"
+            className="h-4 w-4"
+            checked={value === option}
+            onChange={() => onChange(option)}
+          />
+          <span>{option}</span>
+        </label>
+      ))}
+    </div>
+  </div>
+);
+
+const MultiSelect = ({ label, values, options, onToggle, otherValue, onOtherChange }) => (
+  <div className="space-y-2">
+    <Label>{label}</Label>
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      {options.map((option) => (
+        <label key={option} className="flex items-center gap-2 rounded-xl border p-3 cursor-pointer bg-white">
+          <Checkbox checked={values.includes(option)} onCheckedChange={() => onToggle(option)} />
+          <span>{option}</span>
+        </label>
+      ))}
+    </div>
+    {options.includes("Other") && values.includes("Other") && (
+      <Input value={otherValue} onChange={(e) => onOtherChange?.(e.target.value)} placeholder="Specify other" />
+    )}
+  </div>
+);
+
 function App() {
   const [form, setForm] = useState(initialState);
   const [statusMessage, setStatusMessage] = useState("");
@@ -469,60 +533,6 @@ ${values.join(",")}`;
       setForm(initialState);
     }
   };
-
-  const Section = ({ title, children }) => (
-    <Card className="rounded-2xl shadow-sm border-slate-200">
-      <CardHeader className="pb-3">
-        <CardTitle className="text-xl">{title}</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">{children}</CardContent>
-    </Card>
-  );
-
-  const TextField = ({ label, value, onChange, placeholder = "" }) => (
-    <div className="space-y-2">
-      <Label>{label}</Label>
-      <Input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
-    </div>
-  );
-
-  const LongField = ({ label, value, onChange, placeholder = "" }) => (
-    <div className="space-y-2">
-      <Label>{label}</Label>
-      <Textarea value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="min-h-[96px]" />
-    </div>
-  );
-
-  const RadioGroup = ({ label, value, onChange, options }) => (
-    <div className="space-y-2">
-      <Label>{label}</Label>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        {options.map((option) => (
-          <label key={option} className="flex items-center gap-2 rounded-xl border p-3 cursor-pointer bg-white">
-            <input type="radio" className="h-4 w-4" checked={value === option} onChange={() => onChange(option)} />
-            <span>{option}</span>
-          </label>
-        ))}
-      </div>
-    </div>
-  );
-
-  const MultiSelect = ({ label, values, options, onToggle, otherValue, onOtherChange }) => (
-    <div className="space-y-2">
-      <Label>{label}</Label>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        {options.map((option) => (
-          <label key={option} className="flex items-center gap-2 rounded-xl border p-3 cursor-pointer bg-white">
-            <Checkbox checked={values.includes(option)} onCheckedChange={() => onToggle(option)} />
-            <span>{option}</span>
-          </label>
-        ))}
-      </div>
-      {options.includes("Other") && values.includes("Other") && (
-        <Input value={otherValue} onChange={(e) => onOtherChange?.(e.target.value)} placeholder="Specify other" />
-      )}
-    </div>
-  );
 
   return (
     <div className="min-h-screen bg-slate-50 p-4 md:p-8">
